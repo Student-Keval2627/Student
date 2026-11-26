@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: #f2f5f9;
+      color: #243247;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: #1d3557;
+      text-align: center;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .card {
+      margin-bottom: 24px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 8px 24px #1e293b0d;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1d3557;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #3b82f6;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .print-button {
+      margin: 0 0 16px;
+      background: #475569;
+    }
+
+    .print-button:hover {
+      background: #334155;
+    }
+
+    .student {
+      margin: 10px 0;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      line-height: 1.7;
+    }
+
+    .error {
+      color: #b91c1c;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .form-card,
+      .print-button,
+      .intro {
+        display: none;
+      }
+
+      .card {
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Student Information</h1>
+    <p class="intro">Add student details and view the saved information below.</p>
+
+    <section class="card form-card">
+      <h2>Add a Student</h2>
+
+      <form method="post">
+        <label for="name">Student name</label>
+        <input id="name" name="name" value="{{ values.name }}" required>
+
+        <label for="roll_number">Roll number</label>
+        <input id="roll_number" name="roll_number"
+               value="{{ values.roll_number }}" required>
+
+        <label for="grade">Class or grade</label>
+        <input id="grade" name="grade" value="{{ values.grade }}" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email"
+               value="{{ values.email }}" required>
+
+        <button type="submit">Add Student</button>
+      </form>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Saved Students ({{ students|length }})</h2>
+      <button class="print-button" onclick="window.print()">
+        Print Information
+      </button>
+
+      {% for student in students %}
+        <div class="student">
+          <strong>Name:</strong> {{ student.name }}<br>
+          <strong>Roll number:</strong> {{ student.roll_number }}<br>
+          <strong>Class / grade:</strong> {{ student.grade }}<br>
+          <strong>Email:</strong> {{ student.email }}
+        </div>
+      {% else %}
+        <p>No students added yet.</p>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>
